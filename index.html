@@ -1,88 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Invitación</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
 body {
     margin: 0;
-    min-height: 100vh;
-    min-height: 100svh;
-    font-family: Arial, sans-serif;
+    height:100vh;
+    font-family: Arial;
+    
+    /* FOTO DE FONDO */
     background: url("fondo.jpg") no-repeat center center;
     background-size: cover;
+
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* BOTÓN */
+/* BOTÓN MEJORADO */
 button {
-    padding: 25px 55px;
-    font-size: 32px;
+    padding: 40px 90px;
+    font-size: 45px;
     background: linear-gradient(45deg, white, #ffffff);
     border: none;
     border-radius: 240px;
     cursor: pointer;
     color: black;
     font-weight: bold;
+
     box-shadow: 0 5px 15px rgba(0,0,0,0.4);
     transition: 0.3s;
 
-    /* POSICIÓN DEL BOTÓN */
-    margin-top: 65vh;
+    /* MARGEN PARA BAJAR EL BOTÓN */
+    margin-top: 650px;
 }
 
+/* EFECTO HOVER */
 button:hover {
-    transform: scale(1.05);
-}
-
-/* AJUSTE PARA CELULARES */
-@media (max-width: 600px) {
-    button {
-        padding: 20px 45px;
-        font-size: 26px;
-        margin-top: 65vh;
-    }
+    transform: scale(1.1);
+    background: linear-gradient(45deg, #ffffff, white);
 }
 </style>
 </head>
 
-<body>
+<body onclick="activarAudio()">
 
-<audio id="musica" loop preload="auto" playsinline>
+<audio id="musica" loop>
     <source src="musica.mp3" type="audio/mpeg">
 </audio>
 
-<button id="botonEntrar" type="button">
-    Entrar
-</button>
+<button onclick="entrar()">Entrar</button>
 
 <script>
-const audio = document.getElementById("musica");
-const boton = document.getElementById("botonEntrar");
+let audioActivado = false;
 
-boton.addEventListener("click", async function () {
-
-    // Activar música al tocar el botón
-    try {
-        audio.muted = false;
-        await audio.play();
-    } catch (error) {
-        console.log("No se pudo iniciar el audio:", error);
+function activarAudio() {
+    if (!audioActivado) {
+        const audio = document.getElementById("musica");
+        audio.play().catch(() => {});
+        audioActivado = true;
     }
+}
 
-    // Abrir invitación en la misma pestaña
-    window.location.href = "https://fainvitaciones.com/boda-juan-sarahi";
+function entrar() {
+    const audio = document.getElementById("musica");
+    audio.play();
 
-});
+    window.open("https://fainvitaciones.com/boda-juan-sarahi", "_blank");
+}
 </script>
 
 </body>
